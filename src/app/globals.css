@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen antialiased bg-ink-50 text-ink-900 transition-colors duration-200 dark:bg-ink-950 dark:text-ink-100;
+}
+
+@layer components {
+  /* Shared surfaces — use to keep light/dark in sync */
+  .ui-card {
+    @apply rounded-2xl border border-ink-200/80 bg-white shadow-card dark:border-ink-700/80 dark:bg-ink-900 dark:shadow-none;
+  }
+  .ui-card-muted {
+    @apply rounded-2xl border border-ink-200 bg-ink-50 dark:border-ink-700 dark:bg-ink-800/40;
+  }
+  .ui-hero {
+    @apply rounded-3xl border border-ink-200/80 bg-gradient-to-br from-white to-ink-50 p-8 shadow-card dark:border-ink-700/80 dark:from-ink-900 dark:to-ink-950 dark:shadow-none;
+  }
+  .ui-nav-link {
+    @apply rounded-full px-3 py-1.5 text-sm font-medium text-ink-600 transition hover:bg-ink-100 hover:text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-white;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
